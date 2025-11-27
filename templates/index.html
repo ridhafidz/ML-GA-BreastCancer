@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breast Cancer Prediction</title>
+
+  <style>
+    /* ---------- GLOBAL ---------- */
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* Glassmorphism gradient background */
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(200, 225, 255, 0.45)
+      ),
+      url("https://images.unsplash.com/photo-1583912372451-bf4b3c8930f9?auto=format&fit=crop&w=1350&q=80");
+      background-size: cover;
+      background-position: center;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+      animation: fadeDown 1s ease forwards;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 15px;
+      opacity: 0.8;
+      animation: fadeDown 1.2s ease forwards;
+    }
+
+    /* ---------- CARD (GLASSMORPHISM + NEUMORPHISM) ---------- */
+    form {
+      width: 90%;
+      max-width: 900px;
+      padding: 25px;
+      border-radius: 20px;
+
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow:
+        8px 8px 20px rgba(0, 0, 0, 0.15),
+        -8px -8px 20px rgba(255, 255, 255, 0.6);
+
+      backdrop-filter: blur(10px);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    /* ---------- INPUT FIELDS ---------- */
+    .feature-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .feature-input {
+      flex: 1 1 30%;
+      display: flex;
+      flex-direction: column;
+      animation: fadeScale 0.7s ease forwards;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+
+      background: #e6e6e6;
+      box-shadow:
+        inset 4px 4px 10px #c8c8c8,
+        inset -4px -4px 10px #ffffff;
+
+      transition: all 0.2s ease-in-out;
+    }
+
+    input:focus {
+      outline: none;
+      transform: scale(1.03);
+      box-shadow:
+        inset 2px 2px 6px #c8c8c8,
+        inset -2px -2px 6px #ffffff,
+        0 0 12px rgba(0, 132, 255, 0.6);
+    }
+
+    /* ---------- BUTTON ---------- */
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+
+      background: linear-gradient(135deg, #007bff, #4f9dff);
+
+      box-shadow:
+        4px 4px 15px rgba(0, 0, 0, 0.2),
+        -4px -4px 15px rgba(255, 255, 255, 0.4);
+
+      transition: 0.25s ease;
+      animation: fadeUp 1.3s ease forwards;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        6px 6px 20px rgba(0, 0, 0, 0.25),
+        -6px -6px 20px rgba(255, 255, 255, 0.6);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div>
+    <h1>Breast Cancer Prediction</h1>
+    <p>Enter the feature values to determine whether the tumor is benign or malignant.</p>
+
+    <form action="/predict" method="post">
+      <div class="feature-group">
+        {% for feature in features %}
+        <div class="feature-input">
+          <label for="{{ feature }}">{{ feature.replace('_', ' ').title() }}</label>
+          <input type="number" step="any" id="{{ feature }}" name="{{ feature }}" required>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="submit">Predict</button>
+    </form>
+  </div>
+
+</body>
+</html>
